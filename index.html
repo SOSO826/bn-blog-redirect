@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--
+  BOX&NEEDLE ブログの転送ページ
+  作成: 2026-12-28 16:42 🟠アン@Claude・Mac
+  端末: Mac
+  役目: blog.boxandneedle.com に来た人を、同じ記事の安全なページ（https://boxandneedle.jugem.jp/）へ送る。
+  注意: 404.html は同じ中身の写し。直す時は両方を直す。
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOX&amp;NEEDLE ブログ</title>
+<script>
+(function () {
+  var home = 'https://boxandneedle.jugem.jp';
+  var path = location.pathname;
+  // 試し用の住所（〜.github.io/リポジトリ名/）で開いた時は、先頭のフォルダ名をはずす
+  if (/\.github\.io$/.test(location.hostname)) path = path.replace(/^\/[^\/]*/, '');
+  if (path === '' || path === '/index.html') path = '/';
+  var to = home + path + location.search + location.hash;
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('go').href = to;
+  });
+  location.replace(to);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://boxandneedle.jugem.jp/"></noscript>
+<link rel="alternate" type="application/rss+xml" title="RSS" href="https://boxandneedle.jugem.jp/?mode=rss">
+<style>
+  body { margin: 0; padding: 18vh 24px 0; background: #fff; color: #222; text-align: center;
+         font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; line-height: 1.9;
+         opacity: 0; animation: show 0s 1.5s forwards; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
+  p { font-size: 16px; margin: 0 0 12px; }
+  a { color: inherit; font-weight: 700; }
+  @keyframes show { to { opacity: 1; } }
+</style>
+</head>
+<body>
+<h1>BOX&amp;NEEDLE ブログ</h1>
+<p>ページを移動しています。<br>切り替わらない時は、下のリンクを押してください。</p>
+<p><a id="go" href="https://boxandneedle.jugem.jp/">ブログを開く</a></p>
+</body>
+</html>
